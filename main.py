@@ -12,6 +12,10 @@ LINE = (
     "something important."
 )
 
+# The gate is 1-180 characters; enforce it here so a bad edit fails loudly
+# instead of shipping an invalid entry.
+assert 1 <= len(LINE) <= 180, "entry line must be 1-180 characters"
+
 
 def main() -> None:
     import os
